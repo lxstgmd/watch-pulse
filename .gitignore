@@ -1,0 +1,32 @@
+# Build artifacts
+build/
+out/
+*.geode
+*.dll
+*.lib
+*.pdb
+*.exp
+*.ilk
+
+# Local dependencies & downloaded SDK/cache
+deps/
+
+# Local user-specific config
+tools/adb_path.txt
+*.local.*
+
+# Third-party font files (not redistributable without author permission)
+resources/OXYGENE1.TTF
+resources/fonts_baked/
+
+# IDE / editor files
+.vscode/
+.vs/
+CMakeUserPresets.json
+
+# Python / OS / temp files
+__pycache__/
+*.py[cod]
+*.tmp
+Thumbs.db
+.DS_Store

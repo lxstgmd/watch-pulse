@@ -1,0 +1,274 @@
+{
+  "geode": "5.11.2",
+  "gd": {
+    "win": "2.2081"
+  },
+  "id": "doggie.watch-pulse",
+  "name": "Watch Pulse",
+  "version": "v1.2.1",
+  "developer": "Doggie",
+  "description": "Lightweight zero-input-lag heart rate HUD for Geometry Dash with GD pixel fonts and color zones.",
+  "settings": {
+    "display-title": {
+      "type": "title",
+      "name": "Display"
+    },
+    "enabled": {
+      "type": "bool",
+      "name": "Enable HUD",
+      "description": "Toggle the heart rate display on or off.",
+      "default": true
+    },
+    "show-in-menus": {
+      "type": "bool",
+      "name": "Show in Menus",
+      "description": "Also show the BPM HUD on the main menu (handy for positioning).",
+      "default": false
+    },
+    "show-in-editor": {
+      "type": "bool",
+      "name": "Show in Editor",
+      "description": "Also show the BPM HUD inside the level editor.",
+      "default": false
+    },
+    "show-only-with-data": {
+      "type": "bool",
+      "name": "Hide When No Data",
+      "description": "Hide the label when no live BPM data is available (instead of showing '--').",
+      "default": false
+    },
+    "font": {
+      "type": "string",
+      "name": "Font",
+      "description": "Choose a built-in Geometry Dash font.",
+      "default": "Public Pixel",
+      "one-of": [
+        "Public Pixel",
+        "Minecraft",
+        "Bitwise",
+        "Crafting Lesson",
+        "Pusab (GD Big)",
+        "FONT05",
+        "Chat Font"
+      ]
+    },
+    "display-format": {
+      "type": "string",
+      "name": "Text Format",
+      "description": "Use a crisp pixel heart icon or classic text label.",
+      "default": "Heart + {bpm}",
+      "one-of": [
+        "Heart + {bpm}",
+        "{bpm} + Heart",
+        "{bpm}",
+        "{bpm} BPM",
+        "HR {bpm}",
+        "BPM {bpm}"
+      ]
+    },
+    "pulse-animation": {
+      "type": "bool",
+      "name": "Heartbeat Scale Pulse",
+      "description": "Subtle scale bounce synced to the current BPM tempo.",
+      "default": true
+    },
+    "layout-title": {
+      "type": "title",
+      "name": "Position & Size"
+    },
+    "anchor": {
+      "type": "string",
+      "name": "Anchor Corner",
+      "description": "Screen anchor point. Choose 'Custom (X/Y)' to set exact coordinates.",
+      "default": "Top-Left",
+      "one-of": [
+        "Top-Left",
+        "Top-Right",
+        "Bottom-Left",
+        "Bottom-Right",
+        "Top-Center",
+        "Bottom-Center",
+        "Custom (X/Y)"
+      ]
+    },
+    "pos-x": {
+      "type": "float",
+      "name": "X Offset / Position",
+      "description": "Horizontal offset from the chosen anchor (or exact X coordinate in Custom mode).",
+      "default": 14,
+      "min": -400,
+      "max": 900,
+      "control": {
+        "arrows": true,
+        "arrow-step": 2,
+        "slider": true,
+        "slider-step": 1,
+        "input": true
+      }
+    },
+    "pos-y": {
+      "type": "float",
+      "name": "Y Offset / Position",
+      "description": "Vertical offset from the chosen anchor (or exact Y coordinate in Custom mode).",
+      "default": 12,
+      "min": -200,
+      "max": 500,
+      "control": {
+        "arrows": true,
+        "arrow-step": 2,
+        "slider": true,
+        "slider-step": 1,
+        "input": true
+      }
+    },
+    "scale": {
+      "type": "float",
+      "name": "Scale",
+      "description": "Text size multiplier.",
+      "default": 0.85,
+      "min": 0.2,
+      "max": 2.5,
+      "control": {
+        "arrows": true,
+        "arrow-step": 0.05,
+        "slider": true,
+        "slider-step": 0.05,
+        "input": true
+      }
+    },
+    "opacity": {
+      "type": "int",
+      "name": "Opacity",
+      "description": "Transparency from 10 (faint) to 255 (solid).",
+      "default": 245,
+      "min": 10,
+      "max": 255,
+      "control": {
+        "arrows": true,
+        "arrow-step": 5,
+        "slider": true,
+        "slider-step": 5,
+        "input": true
+      }
+    },
+    "colors-title": {
+      "type": "title",
+      "name": "Heart Rate Color Zones",
+      "description": "Default: <=70 blue, 71-79 smooth blend, 80-99 green, >=100 red."
+    },
+    "smooth-colors": {
+      "type": "bool",
+      "name": "Smooth Blend (Blue -> Green)",
+      "description": "Smoothly blend between Blue and Green in the gap between Blue Max (70) and Green Min (80).",
+      "default": true
+    },
+    "blue-max": {
+      "type": "int",
+      "name": "Blue Zone Max BPM",
+      "description": "BPM at or below this value is pure Blue (covers 50-70 by default).",
+      "default": 70,
+      "min": 30,
+      "max": 360
+    },
+    "green-min": {
+      "type": "int",
+      "name": "Green Zone Min BPM",
+      "description": "BPM from this value up to Red Min - 1 is pure Green (80-99 by default).",
+      "default": 80,
+      "min": 40,
+      "max": 360
+    },
+    "red-min": {
+      "type": "int",
+      "name": "Red Zone Min BPM",
+      "description": "BPM at or above this value is pure Red (100-150+ by default).",
+      "default": 100,
+      "min": 50,
+      "max": 360
+    },
+    "color-blue": {
+      "type": "color",
+      "name": "Blue Zone Color",
+      "default": "#3DA5FF"
+    },
+    "color-green": {
+      "type": "color",
+      "name": "Green Zone Color",
+      "default": "#3CFF5E"
+    },
+    "color-red": {
+      "type": "color",
+      "name": "Red Zone Color",
+      "default": "#FF3B3B"
+    },
+    "color-nodata": {
+      "type": "color",
+      "name": "No Data Color",
+      "default": "#C8C8C8"
+    },
+    "source-title": {
+      "type": "title",
+      "name": "Data Source & Testing"
+    },
+    "source-mode": {
+      "type": "string",
+      "name": "Source Mode",
+      "description": "Read BPM from a local text file (bpm.txt) or a local HTTP endpoint.",
+      "default": "File (bpm.txt)",
+      "one-of": [
+        "File (bpm.txt)",
+        "Local HTTP"
+      ]
+    },
+    "file-path": {
+      "type": "string",
+      "name": "BPM File Path",
+      "description": "Path to bpm.txt. Leave empty to use geode/config/doggie.watch-pulse/bpm.txt.",
+      "default": ""
+    },
+    "http-url": {
+      "type": "string",
+      "name": "Local HTTP URL",
+      "description": "Used in 'Local HTTP' mode. Accepts plain number ('95') or JSON ('{\"bpm\": 95}').",
+      "default": "http://127.0.0.1:8765/bpm"
+    },
+    "poll-interval-ms": {
+      "type": "int",
+      "name": "Poll Interval (ms)",
+      "description": "How often the background thread checks for a new BPM value.",
+      "default": 500,
+      "min": 200,
+      "max": 5000,
+      "control": {
+        "arrows": true,
+        "arrow-step": 50,
+        "slider": true,
+        "slider-step": 50,
+        "input": true
+      }
+    },
+    "stale-timeout-sec": {
+      "type": "int",
+      "name": "Stale Timeout (sec)",
+      "description": "Reset to '--' if data is older than this many seconds (0 = never expire).",
+      "default": 10,
+      "min": 0,
+      "max": 120
+    },
+    "preview-bpm": {
+      "type": "int",
+      "name": "Preview BPM (0 = Off)",
+      "description": "Set > 0 to test font, position, size, and color zones without a watch.",
+      "default": 0,
+      "min": 0,
+      "max": 360,
+      "control": {
+        "arrows": true,
+        "arrow-step": 5,
+        "slider": true,
+        "slider-step": 1,
+        "input": true
+      }
+    }
+  }
+}
